@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+
+export CARGO_HOME = $(CURDIR)/debian/cargo_home
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	cargo build --release --locked
+
+override_dh_auto_install:
+	install -Dm 0755 target/release/zonavar $(CURDIR)/debian/zonavar/usr/bin/zonavar
+	install -Dm 0644 fingerprints/services.toml $(CURDIR)/debian/zonavar/usr/share/zonavar/fingerprints/services.toml
+	install -Dm 0644 debian/zonavar.1 $(CURDIR)/debian/zonavar/usr/share/man/man1/zonavar.1
+
+override_dh_auto_test:
+
+override_dh_auto_clean:
+	cargo clean || true
+	rm -rf $(CARGO_HOME)

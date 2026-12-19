@@ -1,0 +1,2 @@
+target/release/zonavar usr/bin
+fingerprints/services.toml usr/share/zonavar/fingerprints

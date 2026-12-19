@@ -1,0 +1,34 @@
+Source: zonavar
+Section: net
+Priority: optional
+Maintainer: 0x3xp <0x3xp@kali.org>
+Build-Depends: debhelper-compat (= 13),
+               cargo,
+               rustc (>= 1.70),
+               libssl-dev,
+               pkg-config
+Standards-Version: 4.7.0
+Homepage: https://github.com/0x3xp/zonavar
+Vcs-Browser: https://github.com/0x3xp/zonavar
+Vcs-Git: https://github.com/0x3xp/zonavar.git
+Rules-Requires-Root: no
+
+Package: zonavar
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Advanced subdomain takeover detection and validation framework
+ Zonavar is a high-performance subdomain takeover detection framework
+ written in Rust. It enumerates subdomains via 5 passive sources
+ (crt.sh, HackerTarget, AlienVault OTX, URLScan.io, RapidDNS),
+ resolves DNS CNAME chains, fingerprints 40+ cloud services, validates
+ takeover conditions via HTTP probing, and analyzes TLS certificates —
+ all with concurrent scanning and an interactive TUI dashboard.
+ .
+ Features include:
+  - Subdomain enumeration via 5 passive OSINT sources
+  - DNS dangling CNAME detection (NXDOMAIN, missing A records)
+  - Service fingerprinting for 40+ cloud providers
+  - HTTP response body matching for takeover confirmation
+  - TLS certificate analysis (expired, mismatched, self-signed)
+  - Interactive terminal UI dashboard with real-time results
+  - JSON, CSV, and plain text output formats

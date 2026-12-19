@@ -1,0 +1,6 @@
+?package(zonavar):\
+  needs="text";\
+  section="Information Gathering";\
+  title="zonavar";\
+  description="Advanced subdomain takeover detection and validation framework";\
+  command="zonavar"

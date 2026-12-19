@@ -1,0 +1,341 @@
+# Zonavar fingerprint database
+# Each [[service]] entry defines a cloud/hosting service that may be vulnerable
+# to subdomain takeover when a CNAME points to it.
+#
+# Fields:
+#   name               - Human-readable service name
+#   cname_suffixes     - Domain suffixes that identify this service in CNAME chains
+#   nxdomain_vulnerable - If true, NXDOMAIN on the CNAME target alone signals risk
+#   http_body_match    - String in the HTTP response body that confirms the resource is unclaimed
+#   http_status        - (optional) Expected HTTP status code for unclaimed resources
+#
+# Sources: https://github.com/EdOverflow/can-i-take-over-xyz
+
+# ── GitHub ──────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "GitHub Pages"
+cname_suffixes = ["github.io"]
+nxdomain_vulnerable = false
+http_body_match = "There isn't a GitHub Pages site here."
+
+# ── Heroku ──────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Heroku"
+cname_suffixes = ["herokuapp.com", "herokussl.com", "herokudns.com"]
+nxdomain_vulnerable = false
+http_body_match = "No such app"
+
+# ── AWS ─────────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "AWS S3"
+cname_suffixes = ["s3.amazonaws.com", "s3-website.amazonaws.com", "s3-website-us-east-1.amazonaws.com", "s3-website-us-west-2.amazonaws.com", "s3-website-us-west-1.amazonaws.com", "s3-website-eu-west-1.amazonaws.com", "s3-website-ap-southeast-1.amazonaws.com", "s3-website-ap-southeast-2.amazonaws.com", "s3-website-ap-northeast-1.amazonaws.com", "s3-website-sa-east-1.amazonaws.com"]
+nxdomain_vulnerable = false
+http_body_match = "NoSuchBucket"
+
+[[service]]
+name = "AWS Elastic Beanstalk"
+cname_suffixes = ["elasticbeanstalk.com"]
+nxdomain_vulnerable = true
+
+[[service]]
+name = "AWS CloudFront"
+cname_suffixes = ["cloudfront.net"]
+nxdomain_vulnerable = false
+http_body_match = "Bad request"
+
+[[service]]
+name = "AWS Elastic Load Balancer"
+cname_suffixes = ["elb.amazonaws.com"]
+nxdomain_vulnerable = true
+
+# ── Azure ───────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Azure Web Apps"
+cname_suffixes = ["azurewebsites.net"]
+nxdomain_vulnerable = true
+
+[[service]]
+name = "Azure Cloud Services"
+cname_suffixes = ["cloudapp.net", "cloudapp.azure.com"]
+nxdomain_vulnerable = true
+
+[[service]]
+name = "Azure Traffic Manager"
+cname_suffixes = ["trafficmanager.net"]
+nxdomain_vulnerable = true
+
+[[service]]
+name = "Azure Blob Storage"
+cname_suffixes = ["blob.core.windows.net"]
+nxdomain_vulnerable = true
+
+[[service]]
+name = "Azure CDN"
+cname_suffixes = ["azureedge.net"]
+nxdomain_vulnerable = true
+
+[[service]]
+name = "Azure Front Door"
+cname_suffixes = ["azurefd.net"]
+nxdomain_vulnerable = true
+
+[[service]]
+name = "Azure API Management"
+cname_suffixes = ["azure-api.net"]
+nxdomain_vulnerable = true
+
+# ── Google ──────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Google Cloud Storage"
+cname_suffixes = ["storage.googleapis.com", "c.storage.googleapis.com"]
+nxdomain_vulnerable = false
+http_body_match = "NoSuchBucket"
+
+[[service]]
+name = "Google App Engine"
+cname_suffixes = ["appspot.com"]
+nxdomain_vulnerable = false
+http_body_match = "Error: Not Found"
+
+[[service]]
+name = "Firebase Hosting"
+cname_suffixes = ["firebaseapp.com", "web.app"]
+nxdomain_vulnerable = false
+http_body_match = "Site Not Found"
+
+# ── Shopify ─────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Shopify"
+cname_suffixes = ["myshopify.com"]
+nxdomain_vulnerable = false
+http_body_match = "Sorry, this shop is currently unavailable"
+
+# ── Fastly ──────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Fastly"
+cname_suffixes = ["fastly.net", "fastlylb.net", "global.fastly.net", "a]global-ssl.fastly.net"]
+nxdomain_vulnerable = false
+http_body_match = "Fastly error: unknown domain"
+
+# ── Pantheon ────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Pantheon"
+cname_suffixes = ["pantheonsite.io", "pantheon.io"]
+nxdomain_vulnerable = false
+http_body_match = "404 error unknown site"
+
+# ── Tumblr ──────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Tumblr"
+cname_suffixes = ["domains.tumblr.com"]
+nxdomain_vulnerable = false
+http_body_match = "Whatever you were looking for doesn't currently exist at this address"
+
+# ── WordPress ───────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "WordPress.com"
+cname_suffixes = ["wordpress.com"]
+nxdomain_vulnerable = false
+http_body_match = "Do you want to register"
+
+# ── Zendesk ─────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Zendesk"
+cname_suffixes = ["zendesk.com"]
+nxdomain_vulnerable = false
+http_body_match = "Help Center Closed"
+
+# ── Ghost ───────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Ghost"
+cname_suffixes = ["ghost.io"]
+nxdomain_vulnerable = false
+http_body_match = "Site not found"
+
+# ── Surge.sh ────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Surge.sh"
+cname_suffixes = ["surge.sh"]
+nxdomain_vulnerable = false
+http_body_match = "project not found"
+
+# ── Fly.io ──────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Fly.io"
+cname_suffixes = ["fly.dev", "edgeapp.net"]
+nxdomain_vulnerable = false
+http_body_match = "404 Not Found"
+
+# ── Netlify ─────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Netlify"
+cname_suffixes = ["netlify.app", "netlify.com"]
+nxdomain_vulnerable = false
+http_body_match = "Not Found - Request ID"
+
+# ── Vercel ──────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Vercel"
+cname_suffixes = ["vercel.app", "now.sh"]
+nxdomain_vulnerable = false
+http_body_match = "DEPLOYMENT_NOT_FOUND"
+
+# ── Render ──────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Render"
+cname_suffixes = ["onrender.com"]
+nxdomain_vulnerable = false
+http_body_match = "not found"
+
+# ── Cargo (Cargo Collective) ────────────────────────────────────────────────────
+
+[[service]]
+name = "Cargo Collective"
+cname_suffixes = ["cargocollective.com"]
+nxdomain_vulnerable = false
+http_body_match = "404 Not Found"
+
+# ── Bitbucket ───────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Bitbucket"
+cname_suffixes = ["bitbucket.io"]
+nxdomain_vulnerable = false
+http_body_match = "Repository not found"
+
+# ── Unbounce ────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Unbounce"
+cname_suffixes = ["unbouncepages.com"]
+nxdomain_vulnerable = false
+http_body_match = "The requested URL was not found on this server"
+
+# ── HubSpot ─────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "HubSpot"
+cname_suffixes = ["sites.hubspot.net", "hs-sites.com"]
+nxdomain_vulnerable = false
+http_body_match = "not found"
+
+# ── Squarespace ─────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Squarespace"
+cname_suffixes = ["squarespace.com", "ext-cust.squarespace.com"]
+nxdomain_vulnerable = false
+http_body_match = "No Such Account"
+
+# ── Strikingly ──────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Strikingly"
+cname_suffixes = ["s.strikinglydns.com"]
+nxdomain_vulnerable = false
+http_body_match = "page not found"
+
+# ── Webflow ─────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Webflow"
+cname_suffixes = ["proxy.webflow.com", "proxy-ssl.webflow.com"]
+nxdomain_vulnerable = false
+http_body_match = "The page you are looking for doesn't exist"
+
+# ── Tilda ───────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Tilda"
+cname_suffixes = ["tilda.ws"]
+nxdomain_vulnerable = false
+http_body_match = "Please renew your subscription"
+
+# ── Readme.io ───────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Readme.io"
+cname_suffixes = ["readme.io"]
+nxdomain_vulnerable = false
+http_body_match = "Project doesnt exist"
+
+# ── Canny ───────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Canny"
+cname_suffixes = ["cname.canny.io"]
+nxdomain_vulnerable = false
+http_body_match = "Company Not Found"
+
+# ── Smartling ───────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Smartling"
+cname_suffixes = ["smartling.com"]
+nxdomain_vulnerable = false
+http_body_match = "Domain is not configured"
+
+# ── Airee.ru ────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Airee"
+cname_suffixes = ["airee.ru"]
+nxdomain_vulnerable = false
+http_body_match = "Ошибка 402. Pair not found"
+
+# ── Anima ───────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Anima"
+cname_suffixes = ["animaapp.io"]
+nxdomain_vulnerable = false
+http_body_match = "Missing Website"
+
+# ── Agile CRM ──────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Agile CRM"
+cname_suffixes = ["agilecrm.com"]
+nxdomain_vulnerable = false
+http_body_match = "Sorry, this page is no longer available"
+
+# ── Digital Ocean ──────────────────────────────────────────────────────────────
+
+[[service]]
+name = "DigitalOcean Spaces"
+cname_suffixes = ["digitaloceanspaces.com"]
+nxdomain_vulnerable = false
+http_body_match = "NoSuchBucket"
+
+# ── Kinsta ─────────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "Kinsta"
+cname_suffixes = ["kinsta.cloud"]
+nxdomain_vulnerable = false
+http_body_match = "No Site For Domain"
+
+# ── LaunchRock ─────────────────────────────────────────────────────────────────
+
+[[service]]
+name = "LaunchRock"
+cname_suffixes = ["launchrock.com"]
+nxdomain_vulnerable = false
+http_body_match = "It looks like you may have taken a wrong turn somewhere"

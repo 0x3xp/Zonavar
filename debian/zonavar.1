@@ -1,0 +1,116 @@
+.TH ZONAVAR 1 "December 2026" "zonavar 1.0.0" "User Commands"
+.SH NAME
+zonavar \- advanced subdomain takeover detection and validation framework
+.SH SYNOPSIS
+.B zonavar
+.I command
+.RI [ options ]
+.SH DESCRIPTION
+.B zonavar
+is a high-performance subdomain takeover detection framework written in Rust.
+It enumerates subdomains via 5 passive OSINT sources, resolves DNS CNAME chains,
+fingerprints 40+ cloud services, validates takeover conditions via HTTP probing,
+and analyzes TLS certificates for misconfigurations.
+.SH COMMANDS
+.TP
+.B scan
+Scan known domains or subdomains for takeover vulnerabilities. Resolves DNS
+CNAME chains, fingerprints cloud services, validates via HTTP response body
+matching, and optionally analyzes TLS certificates.
+.TP
+.B enum
+Enumerate subdomains using 5 passive sources (crt.sh, HackerTarget, AlienVault
+OTX, URLScan.io, RapidDNS) in parallel, then scan all discovered subdomains for
+takeover vulnerabilities.
+.SH OPTIONS
+.SS "Common Options"
+.TP
+.BR \-l ", " \-\-list " " \fIFILE\fR
+File containing a list of domains or subdomains, one per line.
+.TP
+.BR \-o ", " \-\-output " " \fIFILE\fR
+Write results to a file. Format is auto-detected from extension (.json, .csv, .txt).
+.TP
+.BR \-c ", " \-\-concurrency " " \fINUM\fR
+Number of concurrent scan tasks. Default: 50.
+.TP
+.BR \-t ", " \-\-tls
+Enable TLS certificate analysis (expiry, mismatch, self-signed detection).
+.TP
+.BR \-f ", " \-\-findings\-only
+Only show findings; suppress clean/negative results.
+.TP
+.B \-\-tui
+Launch interactive TUI dashboard with real-time results.
+.TP
+.B \-\-timeout " " \fISECS\fR
+Timeout in seconds for each DNS/HTTP/TLS probe. Default: 10.
+.TP
+.BR \-v ", " \-\-verbose
+Increase verbosity level. Use \fB-vv\fR for debug, \fB-vvv\fR for trace.
+.TP
+.BR \-q ", " \-\-quiet
+Suppress banner, progress bar, and summary output.
+.TP
+.B \-\-format " " \fIFORMAT\fR
+Output format when \fB-o\fR file has no recognizable extension.
+Values: txt, json, csv. Default: txt.
+.SS "Scan-specific Options"
+.TP
+.BR \-j ", " \-\-json
+Output results as JSON to stdout.
+.TP
+.B \-\-scope " " \fIFILE\fR
+Scope file: only scan subdomains matching these root domains.
+.SH TUI KEYBINDINGS
+.TP
+.B Tab / Arrow keys
+Switch between views (Results, TLS Analysis, Statistics).
+.TP
+.B j/k / Up/Down
+Scroll results.
+.TP
+.B PgUp/PgDn
+Page scroll.
+.TP
+.B 1-4
+Filter: All, Findings, TLS Issues, Dangling.
+.TP
+.B g/G
+Jump to top/bottom.
+.TP
+.B q / Esc
+Quit.
+.SH EXAMPLES
+.TP
+Scan a single subdomain:
+.B zonavar scan sub.example.com
+.TP
+Scan from a file with TLS analysis:
+.B zonavar scan -l targets.txt --tls
+.TP
+Enumerate subdomains and scan with TUI:
+.B zonavar enum example.com --tls --tui
+.TP
+Enumerate from file, output CSV:
+.B zonavar enum -l domains.txt -o report.csv
+.TP
+JSON output to file:
+.B zonavar scan -l targets.txt -j -o results.json
+.TP
+Pipe input, findings only:
+.B cat subs.txt | zonavar scan --findings-only
+.SH FILES
+.TP
+.I /usr/share/zonavar/fingerprints/services.toml
+Service fingerprint database (40+ cloud/hosting services).
+.SH AUTHOR
+Written by 0x3xp.
+.SH REPORTING BUGS
+Report bugs at: https://github.com/0x3xp/zonavar/issues
+.SH COPYRIGHT
+Copyright \(co 2026 0x3xp. License MIT.
+.SH SEE ALSO
+.BR subfinder (1),
+.BR amass (1),
+.BR subjack (1)

@@ -1,0 +1,38 @@
+[package]
+name = "zonavar"
+version = "1.0.0"
+edition = "2021"
+authors = ["0x3xp"]
+description = "Advanced subdomain takeover detection and validation framework"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/0x3xp/Zonavar"
+homepage = "https://github.com/0x3xp/Zonavar"
+keywords = ["security", "subdomain", "takeover", "dns", "reconnaissance"]
+categories = ["command-line-utilities"]
+exclude = ["*.deb", "debian/", "target/", ".github/"]
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.28"
+futures = "0.3"
+hickory-resolver = { version = "0.25", features = ["tokio"] }
+indicatif = "0.17"
+ratatui = "0.29"
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+tokio-rustls = "0.26"
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+webpki-roots = "0.26"
+x509-parser = "0.16"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

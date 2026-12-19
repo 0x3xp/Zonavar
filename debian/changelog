@@ -1,0 +1,12 @@
+zonavar (1.0.0-0kali1) kali-dev; urgency=medium
+
+  * Initial release for Kali Linux
+  * Subdomain takeover detection with 40+ service fingerprints
+  * Multi-source subdomain enumeration (crt.sh, HackerTarget,
+    AlienVault OTX, URLScan.io, RapidDNS)
+  * DNS CNAME chain resolution and dangling record detection
+  * TLS certificate analysis
+  * Interactive TUI dashboard
+  * JSON/CSV/TXT output formats
+
+ -- 0x3xp <0x3xp@kali.org>  Tue, 17 Dec 2026 00:00:00 +0000
